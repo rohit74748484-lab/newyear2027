@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NSG ESPORT | Competitive Academy</title>
+<style>
+:root{--gold:#d6a638;--orange:#ff7b27;--cyan:#35c9e8;--bg:#090909;--panel:#171717}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 14px;background:linear-gradient(135deg,#171717,#30200b);border-bottom:2px solid var(--gold)}
+.logo{width:115px;height:115px;object-fit:contain;border-radius:18px}
+header h1{color:var(--gold);margin:10px 0 5px;font-size:27px}
+header p{color:#bbb;font-size:12px;letter-spacing:2px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#111;position:sticky;top:0;z-index:5}
+nav a{white-space:nowrap;text-decoration:none;color:var(--gold);border:1px solid #59451e;border-radius:7px;padding:10px;font-size:13px}
+main{max-width:950px;margin:auto;padding:14px}
+section{background:var(--panel);border:1px solid #493a1b;border-radius:12px;padding:17px;margin:16px 0;scroll-margin-top:70px}
+h2,h3{color:var(--gold)}
+h2{font-size:21px}
+p{line-height:1.6}
+.card{background:#202020;border-left:3px solid var(--gold);padding:13px;margin:10px 0;border-radius:7px}
+.small{font-size:12px;color:#aaa}
+input,textarea,button,select{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #665020;background:#252525;color:white;font-size:15px}
+button{background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
+.secondary{background:#252525;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+.tag{display:inline-block;padding:5px 9px;background:#29200e;color:var(--gold);border-radius:5px;font-size:12px}
+.hidden{display:none}
+footer{text-align:center;padding:25px 12px;background:#111;border-top:2px solid var(--gold)}
+footer .logo{width:75px;height:75px}
+a{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" src="file_00000000327c8211a4fd2fac73784851.png" alt="NSG ESPORT Logo">
+<h1>NSG ESPORT</h1>
+<p>COMPETITIVE ACADEMY • EST. 2027</p>
+<span class="tag">KNOWLEDGE • STRATEGY • DISCIPLINE</span>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#maps">Map Atlas</a>
+<a href="#utility">Utility Lab</a>
+<a href="#roles">Team Roles</a>
+<a href="#strategy">Strategy</a>
+<a href="#practice">Practice</a>
+<a href="#notes">Study Notes</a>
+<a href="#login">Team Login</a>
+</nav>
+
+<main>
+<section id="home">
+<h2>Welcome to NSG Academy</h2>
+<p>Build competitive knowledge, improve team coordination and develop disciplined gameplay.</p>
+<div class="grid">
+<div class="card"><h3>01</h3>Map Intelligence</div>
+<div class="card"><h3>02</h3>Utility Knowledge</div>
+<div class="card"><h3>03</h3>Team Coordination</div>
+<div class="card"><h3>04</h3>Match Analysis</div>
+</div>
+</section>
+
+<section id="maps">
+<h2>MAP STUDY ATLAS</h2>
+<p class="small">Map-wise learning and team planning.</p>
+<div id="mapList"></div>
+</section>
+
+<section id="utility">
+<h2>HEAL & UTILITY LAB</h2>
+<div class="card">
+<h3>Healing Study</h3>
+<p>Study healing amount, use duration, cooldown and practical use cases for each item.</p>
+</div>
+<div class="card">
+<h3>Grenade Study</h3>
+<p>Study grenade types, timing, range, damage behaviour and safe team coordination.</p>
+</div>
+<div class="card">
+<h3>Survival Equipment</h3>
+<p>Gloo Wall, UAV, vehicles, launch pads, vending machines and other utility items.</p>
+</div>
+<p class="small">Exact HP, damage and timing values need verification against the current game version. Do not treat unverified values as official stats.</p>
+</section>
+
+<section id="roles">
+<h2>TEAM ROLE DOCTRINE</h2>
+<div class="card"><h3>IGL</h3><p>Leads calls, rotations, fight decisions and team coordination.</p></div>
+<div class="card"><h3>Primary Rusher</h3><p>Creates entry pressure with team support.</p></div>
+<div class="card"><h3>Secondary Rusher</h3><p>Supports entry, trades and controls nearby angles.</p></div>
+<div class="card"><h3>Sniper</h3><p>Provides long-range support and information.</p></div>
+<div class="card"><h3>Substitute</h3><p>Maintains readiness and learns team systems.</p></div>
+</section>
+
+<section id="strategy">
+<h2>TEAM STRATEGY ROOM</h2>
+<div class="card"><h3>Drop Planning</h3><p>Agree on landing areas, loot priorities and backup plans.</p></div>
+<div class="card"><h3>Rotation Planning</h3><p>Review zone movement, available cover and alternative routes.</p></div>
+<div class="card"><h3>Communication</h3><p>Use short, clear calls for enemy information, resources and decisions.</p></div>
+<div class="card"><h3>End Zone</h3><p>Review positioning, cover, team spacing and coordinated decisions.</p></div>
+</section>
+
+<section id="practice">
+<h2>PRACTICE & MATCH REVIEW</h2>
+<div class="card">
+<h3>Daily Review Checklist</h3>
+<label><input type="checkbox"> Aim and movement practice</label>
+<label><input type="checkbox"> Team communication practice</label>
+<label><input type="checkbox"> Map and rotation study</label>
+<label><input type="checkbox"> Review mistakes after matches</label>
+<label><input type="checkbox"> Team discussion and improvement</label>
+</div>
+<textarea id="review" rows="5" placeholder="Write your match review and lessons here..."></textarea>
+<button onclick="saveReview()">SAVE REVIEW ON THIS DEVICE</button>
+<p class="small" id="reviewStatus">Device-only review notes.</p>
+</section>
+
+<section id="notes">
+<h2>ACADEMY STUDY NOTES</h2>
+<p class="small">Published notes are available to visitors. Only an active admin can publish notes.</p>
+<div id="adminPanel" class="hidden">
+<h3>Admin Study Editor</h3>
+<input id="noteTitle" placeholder="Study topic title">
+<input id="noteCategory" placeholder="Category: Map / Utility / Strategy">
+<textarea id="noteBody" rows="6" placeholder="Write study material..."></textarea>
+<button id="saveNote">PUBLISH STUDY NOTE</button>
+<p id="saveStatus" class="small"></p>
+</div>
+<div id="notesList">Loading academy notes...</div>
+</section>
+
+<section id="login">
+<h2>TEAM ACCESS</h2>
+<div id="loginBox">
+<p class="small">Use your registered Firebase email and password.</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">LOGIN</button>
+<p id="loginStatus" class="small"></p>
+</div>
+<div id="accountBox" class="hidden">
+<p id="accountInfo"></p>
+<button class="secondary" id="logoutBtn">LOGOUT</button>
+</div>
+</section>
+</main>
+
+<footer>
+<img class="logo" src="file_00000000327c8211a4fd2fac73784851.png" alt="NSG ESPORT Logo">
+<h3>NSG ESPORT</h3>
+<p>DISCIPLINE BUILDS TEAMS. STRATEGY BUILDS CHAMPIONS.</p>
+<p class="small">Official Team Learning & Competitive Preparation Hub • 2027</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={
+apiKey:"AIzaSyCoZ2rdRAJACDda3IEueZPqyzIWThoMlI0",
+authDomain:"nsg-esport-academy.firebaseapp.com",
+projectId:"nsg-esport-academy",
+storageBucket:"nsg-esport-academy.firebasestorage.app",
+messagingSenderId:"791233876552",
+appId:"1:791233876552:web:446b16e247fb2476787e7d"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+let isAdmin=false;
+
+const maps=["Bermuda","Kalahari","Purgatory","Solara","NexTerra"];
+const mapList=document.getElementById("mapList");
+maps.forEach(name=>{
+const card=document.createElement("div");
+card.className="card";
+const heading=document.createElement("h3");
+heading.textContent=name;
+const description=document.createElement("p");
+description.textContent="Study landing plans, rotations, cover, positioning and end-zone decisions.";
+card.append(heading,description);
+mapList.appendChild(card);
+});
+
+function saveReview(){
+const value=document.getElementById("review").value;
+try{
+localStorage.setItem("nsgMatchReview",value);
+document.getElementById("reviewStatus").textContent="Review saved on this device.";
+}catch(e){
+document.getElementById("reviewStatus").textContent="Could not save on this device.";
+}
+}
+try{
+document.getElementById("review").value=localStorage.getItem("nsgMatchReview")||"";
+}catch(e){}
+
+function status(id,message){
+document.getElementById(id).textContent=message;
+}
+
+function loadNotes(){
+db.collection("academyContent").onSnapshot(snapshot=>{
+const list=document.getElementById("notesList");
+list.replaceChildren();
+if(snapshot.empty){
+list.textContent="No study notes published yet.";
+return;
+}
+snapshot.forEach(doc=>{
+const data=doc.data();
+const card=document.createElement("div");
+card.className="card";
+const title=document.createElement("h3");
+title.textContent=data.title||"Untitled";
+const category=document.createElement("span");
+category.className="tag";
+category.textContent=data.category||"Study Material";
+const body=document.createElement("p");
+body.textContent=data.body||"";
+card.append(title,category,body);
+list.appendChild(card);
+});
+},error=>{
+document.getElementById("notesList").textContent="Notes unavailable. Check internet and Firestore rules.";
+});
+}
+
+auth.onAuthStateChanged(async user=>{
+isAdmin=false;
+document.getElementById("adminPanel").classList.add("hidden");
+if(!user){
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("accountBox").classList.add("hidden");
+return;
+}
+try{
+const member=await db.collection("teamMembers").doc(user.uid).get();
+const data=member.exists?member.data():{};
+isAdmin=data.role==="admin"&&data.active===true;
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("accountBox").classList.remove("hidden");
+document.getElementById("accountInfo").textContent="Logged in: "+user.email+(isAdmin?" • ADMIN":" • TEAM MEMBER");
+if(isAdmin)document.getElementById("adminPanel").classList.remove("hidden");
+}catch(e){
+status("loginStatus","Could not verify account permissions.");
+}
+});
+
+document.getElementById("loginBtn").onclick=async()=>{
+try{
+await auth.signInWithEmailAndPassword(
+document.getElementById("email").value.trim(),
+document.getElementById("password").value
+);
+status("loginStatus","Login successful.");
+}catch(e){
+status("loginStatus","Login failed. Check credentials and internet.");
+}
+};
+
+document.getElementById("logoutBtn").onclick=()=>auth.signOut();
+
+document.getElementById("saveNote").onclick=async()=>{
+if(!auth.currentUser||!isAdmin){
+status("saveStatus","Admin access required.");
+return;
+}
+const title=document.getElementById("noteTitle").value.trim();
+const category=document.getElementById("noteCategory").value.trim();
+const body=document.getElementById("noteBody").value.trim();
+if(!title||!body){
+status("saveStatus","Enter a title and study content.");
+return;
+}
+try{
+await db.collection("academyContent").add({
+title,category,body,
+author:auth.currentUser.email,
+createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+document.getElementById("noteTitle").value="";
+document.getElementById("noteCategory").value="";
+document.getElementById("noteBody").value="";
+status("saveStatus","Study note published.");
+}catch(e){
+status("saveStatus","Publish failed. Check Firestore rules.");
+}
+};
+
+loadNotes();
+</script>
+</body>
+</html>
