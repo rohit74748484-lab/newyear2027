@@ -1,1 +1,163 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522">
+<meta name="description" content="NSG ESPORT Academy - Free Fire MAX competitive learning and strategy planner.">
+<title>NSG ESPORT Academy</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand">NSG</div>
+  <p class="eyebrow">FREE FIRE MAX COMPETITIVE HUB</p>
+  <h1>NSG ESPORT ACADEMY</h1>
+  <p>LEARN • PLAN • PRACTICE • DOMINATE</p>
+  <nav>
+    <a href="#study">Study</a>
+    <a href="#board">Strategy Board</a>
+    <a href="#planner">Planner</a>
+    <a href="#academy">Academy</a>
+    <a href="#review">Match Review</a>
+  </nav>
+</header>
+
+<main>
+<section id="study">
+<h2>01 / Competitive Study</h2>
+<div class="cards">
+<details open><summary>Landing Strategy</summary>
+<p>Plane route, opponent count, loot route aur backup drop pehle decide karo. Squad ko ek hi area mein coordinated landing karni chahiye.</p></details>
+<details><summary>Rotation & Zone</summary>
+<p>Zone timing, cover, vehicle availability aur enemy positions dekhkar rotate karo. Open ground mein unnecessary exposure avoid karo.</p></details>
+<details><summary>Squad Roles</summary>
+<p>IGL: calls. Entry: first pressure. Secondary rusher: trade aur support. Sniper: information. Support: utility aur revive.</p></details>
+<details><summary>Fight Review</summary>
+<p>Fight se pehle information, cover, teammate distance aur exit route check karo. Knock ke baad bina support push mat karo.</p></details>
+</div>
+<h3>My Study Notes</h3>
+<textarea id="notes" placeholder="Drop plans, mistakes, improvements..."></textarea>
+</section>
+
+<section id="board">
+<h2>02 / Tactical Strategy Board</h2>
+<p>Map select karo, markers lagao aur squad rotation plan banao.</p>
+<div class="toolbar">
+<select id="mp">
+<option value="b">Bermuda</option>
+<option value="k">Kalahari</option>
+<option value="p">Purgatory</option>
+<option value="s">Solara</option>
+<option value="n">NeXTerra</option>
+</select>
+<select id="layer">
+<option>Main</option>
+<option>Drop Plan</option>
+<option>Rotation</option>
+<option>Team Setup</option>
+<option>Notes</option>
+</select>
+<input id="col" type="color" value="#18d6ff">
+<input id="txt" placeholder="Marker text">
+<button id="addLayer">+ Overlay</button>
+</div>
+<div id="tools" class="toolbar"></div>
+<div class="toolbar">
+<button id="undo">Undo</button>
+<button id="redo">Redo</button>
+<button id="clear">Clear Layer</button>
+<button id="save">Save Plan</button>
+<button id="export">Export PNG</button>
+<button id="toggleLayer">Hide Overlay</button>
+</div>
+<div class="toolbar">
+<button id="zoomOut">−</button>
+<button id="zoomIn">+</button>
+<button id="fit">Fit Screen</button>
+<span id="zoomLabel">100%</span>
+</div>
+<div id="boardViewport">
+<canvas id="c" width="1200" height="1200"></canvas>
+</div>
+<p id="msg">Select a map to begin. Map artwork is loaded automatically.</p>
+</section>
+
+<section id="planner">
+<h2>03 / Match Planner</h2>
+<div class="cards">
+<article>
+<h3>Squad Drop Plan</h3>
+<label>Main Drop <input id="mainDrop" placeholder="Main location"></label>
+<label>Backup Drop <input id="backupDrop" placeholder="Backup location"></label>
+<label>IGL <input id="igl" placeholder="Player name"></label>
+<label>Entry Rusher <input id="entry" placeholder="Player name"></label>
+<label>Secondary Rusher <input id="secondary" placeholder="Player name"></label>
+<label>Sniper <input id="sniper" placeholder="Player name"></label>
+<label>Support <input id="support" placeholder="Player name"></label>
+<button id="savePlanner">Save Planner</button>
+</article>
+<article>
+<h3>Match Checklist</h3>
+<div id="checklist">
+<label><input type="checkbox"> Drop and backup decided</label>
+<label><input type="checkbox"> Roles confirmed</label>
+<label><input type="checkbox"> Communication checked</label>
+<label><input type="checkbox"> Device and network checked</label>
+<label><input type="checkbox"> Zone strategy discussed</label>
+</div>
+</article>
+</div>
+</section>
+
+<section id="academy">
+<h2>04 / NSG Competitive Academy</h2>
+<details open><summary>Lesson 01 — Competitive Fundamentals</summary>
+<p>Competitive matches mein survival, information, positioning aur team coordination important hain. Kills alone match strategy nahi hain.</p>
+</details>
+<details><summary>Lesson 02 — Team Roles</summary>
+<p>IGL match decisions leta hai. Entry pressure banata hai. Secondary rusher trade support karta hai. Sniper information deta hai. Support utility aur revive sambhalta hai.</p>
+</details>
+<details><summary>Lesson 03 — Communication</summary>
+<p>Call format: direction, landmark, enemy count aur action. Short aur clear communication rakho.</p>
+</details>
+<details><summary>Lesson 04 — Positioning</summary>
+<p>Cover, high ground, teammate distance aur escape route ko consider karo. Unnecessary fights avoid karo.</p>
+</details>
+<details><summary>Lesson 05 — End Zone</summary>
+<p>Zone timing aur available cover ke according team movement plan karo. Utility ko coordinated way mein use karo.</p>
+</details>
+<details><summary>Lesson 06 — VOD Review</summary>
+<p>Har match ke baad drop, rotation, fights, communication aur end-zone decisions review karo.</p>
+</details>
+<h3>Weekly Learning Tracker</h3>
+<div id="academyTasks">
+<label><input type="checkbox" data-task="a1"> Fundamentals revise</label>
+<label><input type="checkbox" data-task="a2"> Team roles practice</label>
+<label><input type="checkbox" data-task="a3"> Communication drill</label>
+<label><input type="checkbox" data-task="a4"> Match review</label>
+<label><input type="checkbox" data-task="a5"> Map strategy revise</label>
+<label><input type="checkbox" data-task="a6"> Team improvement note</label>
+</div>
+<p id="academyProgress">Progress: 0/6</p>
+</section>
+
+<section id="review">
+<h2>05 / Match Review Notebook</h2>
+<label>Map <input id="reviewMap" placeholder="Map name"></label>
+<label>Match result <input id="result" placeholder="Position / Booyah"></label>
+<textarea id="reviewNote" placeholder="Best decision:
+Biggest mistake:
+Rotation review:
+Next match improvement:"></textarea>
+<button id="saveReview">Save Review</button>
+</section>
+</main>
+<footer>
+<p>NSG ESPORT • COMPETE WITH DISCIPLINE</p>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
+
