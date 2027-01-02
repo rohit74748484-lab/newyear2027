@@ -4,380 +4,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>NSG ESPORT | Competitive Academy V2</title>
+<title>NSG ESPORT Tactical Academy</title>
 <style>
-:root{--gold:#e6bd62;--orange:#ff762d;--cyan:#36d9e8;--bg:#090909;--panel:#171717}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#eee;font-family:Arial,sans-serif}
-header{text-align:center;padding:16px;border-bottom:1px solid #4a3820;background:#101010}
-.logo{width:76px;height:76px;object-fit:contain}
-h1{color:var(--gold);margin:7px 0;font-size:25px;letter-spacing:2px}
-header p{color:#aaa;font-size:11px;letter-spacing:2px}
-nav{display:flex;gap:7px;overflow:auto;padding:12px;background:#111;position:sticky;top:0;z-index:5}
-button,select,input{font:inherit}
-nav button,.tool,.action{background:#222;color:#eee;border:1px solid #444;padding:10px 13px;border-radius:8px;white-space:nowrap}
-button.active{border-color:var(--gold);color:var(--gold);background:#332716}
-main{max-width:1100px;margin:auto;padding:13px}
-section{background:var(--panel);border:1px solid #333;border-radius:13px;padding:15px;margin:12px 0}
-h2{font-size:18px;color:var(--gold);margin:3px 0 12px}
-h3{font-size:14px;color:var(--cyan)}
-p{color:#bbb;font-size:13px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-input,select,textarea{width:100%;padding:11px;background:#090909;color:white;border:1px solid #444;border-radius:7px;margin:5px 0}
-.tools,.actions{display:flex;gap:7px;overflow:auto;padding:8px 0;flex-wrap:wrap}
-.tool{padding:9px 12px}
-.board-wrap{position:relative;width:100%;height:min(65vh,570px);min-height:300px;background:#202b24;border:1px solid #555;border-radius:9px;overflow:hidden;touch-action:none}
-#board{width:100%;height:100%;display:block;touch-action:none}
-#tokens{position:absolute;inset:0;pointer-events:none}
-.token{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font-size:11px;font-weight:bold;color:#111;touch-action:none;pointer-events:auto;user-select:none}
-.igl{background:#e7c15b}.rusher{background:#ff704d}.sniper{background:#63c9ff}.support{background:#77df9a}.enemy{background:#ff3b59;color:white}
-.action{background:#28231b;border-color:#70572c}
-.primary{background:#6d4b19;border-color:var(--gold)}
-.card{background:#101010;border:1px solid #383838;border-radius:9px;padding:11px;margin:8px 0}
-footer{text-align:center;padding:25px;color:#888;font-size:11px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body{margin:0;background:#080d16;color:#edf3ff;font-family:Arial,sans-serif}
+header{padding:16px;background:#101a2a;border-bottom:2px solid #c69b42}
+h1{margin:0;color:#e7bd61;font-size:23px}
+small{color:#aab8ce}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#111a29}
+button,select,input{background:#202d40;color:white;border:1px solid #465873;padding:10px;border-radius:7px}
+button.active{background:#b38b3e;color:#101010}
+button{cursor:pointer}
+main{padding:12px}
+.panel{background:#111a29;border:1px solid #293b54;border-radius:10px;padding:12px;margin-bottom:12px}
+h2{font-size:18px;color:#e8bd65}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+#viewport{height:65vh;min-height:360px;background:#03070d;overflow:hidden;position:relative;border:2px solid #43536b;border-radius:9px;touch-action:none}
+#stage{position:absolute;width:min(100%,65vh);height:min(100%,65vh);min-width:100%;min-height:100%;left:0;top:0;transform-origin:0 0}
+#map{position:absolute;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none}
+#overlay{position:absolute;width:100%;height:100%;inset:0;overflow:visible;touch-action:none}
+#overlay text{font-size:25px;paint-order:stroke;stroke:#101010;stroke-width:2px}
+.layer{display:flex;gap:8px;align-items:center;margin:7px 0}
+.layer input{accent-color:#e3b653}
+.toolnote{font-size:12px;color:#aab8ce}
+input[type=range]{width:130px;padding:0}
+textarea{width:100%;min-height:65px;background:#0a1220;color:white;border:1px solid #465873;border-radius:8px;padding:10px}
+.card{padding:10px;background:#1a2638;border-radius:8px;margin:7px 0}
+footer{text-align:center;color:#8191a9;padding:20px}
 </style>
 </head>
 <body>
 <header>
-<img class="logo" src="file_00000000327c8211a4fd2fac73784851.png" alt="NSG Logo">
-<h1>NSG ESPORT</h1>
-<p>COMPETITIVE STRATEGY • MAP INTELLIGENCE • TEAM ACADEMY</p>
-<h3>ACADEMY V2 — PLAY SMART. WIN AS FIVE.</h3>
+<h1>NSG ESPORT ACADEMY</h1>
+<small>TACTICAL COMMAND CENTER • FREE FIRE MAX</small>
 </header>
 
 <nav>
-<button onclick="go('planner')">Map Planner</button>
-<button onclick="go('academy')">Academy</button>
-<button onclick="go('roles')">Team Roles</button>
-<button onclick="go('practice')">Practice</button>
-<button onclick="go('review')">Match Review</button>
+<button onclick="section('planner')">MAP PLANNER</button>
+<button onclick="section('academy')">ACADEMY</button>
+<button onclick="section('practice')">PRACTICE</button>
+<button onclick="section('review')">MATCH REVIEW</button>
 </nav>
 
 <main>
 <section id="planner">
-<h2>01 / Tactical Map Planner</h2>
-<p>Map select karo, image upload karo aur squad strategy draw karo.</p>
-<div class="grid">
-<div><label>Map</label>
+<div class="panel">
+<h2>TACTICAL MAP PLANNER</h2>
+<div class="controls">
 <select id="mapSelect" onchange="changeMap()">
-<option>Bermuda</option><option>Kalahari</option><option>Purgatory</option><option>Solara</option><option>NeXTerra</option>
-</select></div>
-<div><label>Strategy name</label><input id="planName" placeholder="Example: North Zone Rotation"></div>
-</div>
-<label>HD Map Image Upload</label>
-<input id="mapUpload" type="file" accept="image/*">
-<div class="tools">
-<button class="tool active" onclick="setTool('select',this)">Move</button>
-<button class="tool" onclick="setTool('pen',this)">✏ Pencil</button>
-<button class="tool" onclick="setTool('arrow',this)">➜ Arrow</button>
-<button class="tool" onclick="setTool('line',this)">Line</button>
-<button class="tool" onclick="setTool('rect',this)">Rectangle</button>
-<button class="tool" onclick="setTool('circle',this)">Circle</button>
-</div>
-<div class="grid">
-<div><label>Drawing Colour</label><select id="drawColor">
-<option value="#ff4c45">Red — Danger</option>
-<option value="#36d9e8">Cyan — Rotation</option>
-<option value="#e6bd62">Gold — Team</option>
-<option value="#70e28d">Green — Safe</option>
-<option value="#ffffff">White</option>
-</select></div>
-<div><label>Line Size</label><select id="lineSize"><option value="3">Normal</option><option value="5">Thick</option><option value="8">Heavy</option></select></div>
-</div>
-<div class="board-wrap" id="boardWrap">
-<canvas id="board"></canvas>
-<div id="tokens"></div>
-</div>
-<p>Tool select karke board par drag karo. Player token ko drag karke position set karo. Token delete karne ke liye double tap karo.</p>
-<h3>Player Tokens</h3>
-<div class="actions">
-<button class="action" onclick="addToken('IGL')">+ IGL</button>
-<button class="action" onclick="addToken('R1')">+ Rusher 1</button>
-<button class="action" onclick="addToken('R2')">+ Rusher 2</button>
-<button class="action" onclick="addToken('SUP')">+ Support</button>
-<button class="action" onclick="addToken('SNP')">+ Sniper</button>
-<button class="action" onclick="addToken('EN')">+ Enemy</button>
-</div>
-<h3>Strategy Stages</h3>
-<div class="grid">
-<select id="stageSelect">
-<option>01 — Drop & Landing</option>
-<option>02 — Loot & Setup</option>
-<option>03 — First Rotation</option>
-<option>04 — Mid Game Fight</option>
-<option>05 — Zone Control</option>
-<option>06 — End Zone</option>
+<option value="bermuda">Bermuda</option>
+<option value="kalahari">Kalahari</option>
+<option value="purgatory">Purgatory</option>
+<option value="solara">Solara</option>
+<option value="nexterra">NeXTerra</option>
 </select>
-<input id="stageNote" placeholder="Team instruction">
+<select id="stageSelect" onchange="changeStage()">
+<option>01 Drop & Landing</option>
+<option>02 Loot & Setup</option>
+<option>03 First Rotation</option>
+<option>04 Mid Game Fight</option>
+<option>05 Zone Control</option>
+<option>06 End Zone</option>
+</select>
 </div>
-<div class="actions">
-<button class="action" onclick="addStage()">Add Stage Note</button>
-<button class="action" onclick="undo()">Undo</button>
-<button class="action" onclick="clearDrawing()">Clear Drawing</button>
-<button class="action primary" onclick="savePlan()">Save Strategy</button>
-<button class="action" onclick="exportPNG()">Export PNG</button>
+<div class="controls">
+<button onclick="zoomBy(1.25)">＋ Zoom</button>
+<button onclick="zoomBy(.8)">－ Zoom</button>
+<button onclick="resetView()">Reset View</button>
+<button onclick="fullScreen()">Fullscreen</button>
+<label>Zoom <span id="zoomLabel">100%</span></label>
 </div>
-<div id="stageList"></div>
-</section>
+<div class="controls">
+<button onclick="setTool('pan')" id="pan" class="active">Move Map</button>
+<button onclick="setTool('draw')" id="draw">Pencil</button>
+<button onclick="setTool('arrow')" id="arrow">Arrow</button>
+<button onclick="setTool('circle')" id="circle">Circle</button>
+<button onclick="setTool('rect')" id="rect">Rectangle</button>
+<button onclick="setTool('erase')" id="erase">Eraser</button>
+</div>
+<div class="controls">
+<select id="color">
+<option value="#00e5ff">Team Blue</option>
+<option value="#ff4141">Enemy Red</option>
+<option value="#44e477">Safe Green</option>
+<option value="#ffd34e">Loot Yellow</option>
+<option value="#ffffff">White</option>
+</select>
+<select id="objectSelect">
+<option value="🏃">Player</option>
+<option value="👑">IGL</option>
+<option value="🔵">Rusher</option>
+<option value="🟢">Support</option>
+<option value="🎯">Sniper</option>
+<option value="🚗">Vehicle</option>
+<option value="🏪">Vending Machine</option>
+<option value="🚀">Launch Pad</option>
+<option value="📦">Airdrop</option>
+<option value="🛸">UAV</option>
+<option value="〰️">Zipline</option>
+<option value="🛡️">Cover Position</option>
+<option value="📍">Custom Marker</option>
+</select>
+<button onclick="setTool('object')">Place Object</button>
+</div>
+<div id="viewport">
+<div id="stage">
+<img id="map" alt="Selected Free Fire map">
+<svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+<defs>
+<marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+<path d="M0 0 L6 3 L0 6" fill="context-stroke"/>
+</marker>
+</defs>
+<g id="drawings"></g>
+<g id="objects"></g>
+</svg>
+</div>
+</div>
+<p class="toolnote">Mobile: pinch with two fingers to zoom. Drag to move the map. Select a tool and tap/draw on the map. Zoom is limited by the source image quality.</p>
+</div>
 
-<section>
-<h2>02 / Saved Strategy Playbook</h2>
+<div class="panel">
+<h2>MAP LAYERS — SHOW / HIDE</h2>
+<div id="layers">
+<label class="layer"><input type="checkbox" checked data-layer="player"> Player & Team</label>
+<label class="layer"><input type="checkbox" checked data-layer="vehicle"> Vehicles</label>
+<label class="layer"><input type="checkbox" checked data-layer="vending"> Vending Machine</label>
+<label class="layer"><input type="checkbox" checked data-layer="launch"> Launch Pad</label>
+<label class="layer"><input type="checkbox" checked data-layer="airdrop"> Airdrop</label>
+<label class="layer"><input type="checkbox" checked data-layer="uav"> UAV / Drone</label>
+<label class="layer"><input type="checkbox" checked data-layer="zipline"> Zipline</label>
+<label class="layer"><input type="checkbox" checked data-layer="cover"> Cover Position</label>
+<label class="layer"><input type="checkbox" checked data-layer="custom"> Custom Markers</label>
+</div>
+<p class="toolnote">ये layers तुम्हारे द्वारा रखे गए markers को दिखाती/छिपाती हैं। सही in-game locations के verified coordinates अलग से जोड़ने होंगे।</p>
+</div>
+
+<div class="panel">
+<h2>STRATEGY PLAYBOOK</h2>
+<textarea id="notes" placeholder="Team calls, drop plan, rotation notes, enemy observation..."></textarea>
+<div class="controls">
+<button onclick="savePlan()">Save Strategy</button>
+<button onclick="undo()">Undo</button>
+<button onclick="clearStage()">Clear Stage</button>
+<button onclick="exportPlan()">Export PNG</button>
+</div>
 <div id="savedPlans"></div>
-</section>
-
-<section id="academy">
-<h2>03 / Competitive Study Academy</h2>
-<div class="grid">
-<div class="card"><h3>Drop & Loot</h3><p>Drop spot decide karo. Squad landing spacing rakhe, lekin trade distance mein. Loot ko role aur survival priority ke hisaab se baanto.</p></div>
-<div class="card"><h3>Mid Game</h3><p>Next zone, route, vehicle, cover aur enemy information track karo. Knock ke baad bina information push mat karo.</p></div>
-<div class="card"><h3>End Zone</h3><p>Cover-to-cover movement, utility aur team spacing maintain karo. Placement aur survival ka balance rakho.</p></div>
-<div class="card"><h3>Fight Selection</h3><p>Fight ka reason clear ho: zone, position, resources, numbers advantage ya confirmed opportunity.</p></div>
-<div class="card"><h3>Rotation</h3><p>Primary route, alternate route aur fallback position decide karo. Zone aur enemy info ke hisaab se call update karo.</p></div>
-<div class="card"><h3>Resource Control</h3><p>Ammo, healing, gloo walls, grenades aur vehicle condition ko squad mein communicate karo.</p></div>
 </div>
 </section>
 
-<section id="roles">
-<h2>04 / Five Player Role Doctrine</h2>
-<div class="grid">
-<div class="card"><h3>IGL / Captain</h3><p>Drop call, rotate timing, fight selection, fallback aur end-zone priority.</p></div>
-<div class="card"><h3>Entry Rusher</h3><p>First pressure create kare, enemy position confirm kare aur tradeable angle se entry le.</p></div>
-<div class="card"><h3>Secondary Rusher</h3><p>Entry ko trade support, crossfire aur knock conversion mein help kare.</p></div>
-<div class="card"><h3>Support / Anchor</h3><p>Utility, revive windows, backline watch aur safe-side control.</p></div>
-<div class="card"><h3>Sniper / Scout</h3><p>Long-range information, enemy movement tracking aur rotation warning.</p></div>
+<section id="academy" hidden>
+<div class="panel">
+<h2>NSG ESPORT STUDY ACADEMY</h2>
+<div class="card">DROP & LANDING — landing choice, squad split, early setup.</div>
+<div class="card">LOOT & RESOURCE — loot timing, utility planning, team distribution.</div>
+<div class="card">ROTATION — zone reading, route options, vehicle planning.</div>
+<div class="card">FIGHT SELECTION — team coordination, cover awareness, disengagement.</div>
+<div class="card">ZONE CONTROL — position discipline and map awareness.</div>
+<div class="card">END ZONE — communication, role coordination and final positioning.</div>
+</div>
+<div class="panel">
+<h2>TEAM ROLES</h2>
+<div class="card">IGL — calls, information and team coordination.</div>
+<div class="card">RUSHER — entry coordination and close-range team support.</div>
+<div class="card">SUPPORT — resources, cover and teammate assistance.</div>
+<div class="card">SNIPER — long-range information and team support.</div>
 </div>
 </section>
 
-<section id="practice">
-<h2>05 / Practice Planner</h2>
-<div class="grid">
-<div><label>Practice Date</label><input type="date" id="practiceDate"></div>
-<div><label>Practice Focus</label><select id="practiceFocus">
-<option>Close Range</option><option>Drag & Tracking</option><option>Squad Coordination</option><option>Map Rotation</option><option>End Zone</option><option>Communication</option>
-</select></div>
+<section id="practice" hidden>
+<div class="panel">
+<h2>PRACTICE PLANNER</h2>
+<textarea id="practiceText" placeholder="Today's practice tasks..."></textarea>
+<button onclick="saveText('practiceText','nsgPractice')">Save Practice</button>
 </div>
-<input id="practiceTask" placeholder="Today's practice task">
-<button class="action primary" onclick="addPractice()">Add Practice Task</button>
-<div id="practiceList"></div>
 </section>
 
-<section id="review">
-<h2>06 / Match Review Notebook</h2>
-<div class="grid">
-<div><label>Match Date</label><input type="date" id="matchDate"></div>
-<div><label>Map</label><select id="reviewMap"><option>Bermuda</option><option>Kalahari</option><option>Purgatory</option><option>Solara</option><option>NeXTerra</option></select></div>
+<section id="review" hidden>
+<div class="panel">
+<h2>MATCH REVIEW</h2>
+<textarea id="reviewText" placeholder="Match number, team decisions, mistakes, improvements..."></textarea>
+<button onclick="saveText('reviewText','nsgReview')">Save Review</button>
 </div>
-<input id="placement" placeholder="Placement / Result">
-<textarea id="best" placeholder="Best decision"></textarea>
-<textarea id="mistake" placeholder="Biggest mistake"></textarea>
-<textarea id="improve" placeholder="Next match: one improvement"></textarea>
-<button class="action primary" onclick="saveReview()">Save Match Review</button>
-<div id="reviewList"></div>
 </section>
 </main>
-
-<footer>
-<img class="logo" src="file_00000000327c8211a4fd2fac73784851.png" alt="NSG">
-<p>NSG ESPORT ACADEMY • HINGLISH COMPETITIVE LEARNING</p>
-<p>Independent fan-made learning platform. Not affiliated with Garena.</p>
-</footer>
+<footer>NSG ESPORT • TACTICAL ACADEMY</footer>
 
 <script>
-const canvas=document.getElementById('board');
-const ctx=canvas.getContext('2d');
-const wrap=document.getElementById('boardWrap');
-const tokensEl=document.getElementById('tokens');
-let tool='select',drawing=false,start=null;
-let strokes=[],current=null,tokenData=[],stages=[],mapImage=null;
+const maps={
+bermuda:"https://freefireindia.wiki/media/community/ff-map-bermuda-234e71736a2a53a2.webp",
+kalahari:"https://freefireindia.wiki/media/community/ff-map-kalahari-7852cdaceceac8e1.webp",
+purgatory:"https://freefireindia.wiki/media/community/ff-map-purgatory-c3f8d6f0f3581e9f.webp",
+solara:"https://freefireindia.wiki/media/community/ff-map-solara-97cd00f2c59eb2f0.webp",
+nexterra:"https://freefireindia.wiki/media/community/ff-map-nexterra-f7ebd7ddfb108009.webp"
+};
 
-function resize(){
- const w=wrap.clientWidth,h=wrap.clientHeight;
- canvas.width=w*devicePixelRatio;
- canvas.height=h*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- redraw();
+let currentMap="bermuda",stage=0,tool="pan",zoom=1,tx=0,ty=0;
+let drawings=[],objects=[],history=[];
+let start=null,drawing=false,activePointer=null,lastPoint=null;
+const viewport=document.getElementById("viewport");
+const stageEl=document.getElementById("stage");
+const svg=document.getElementById("overlay");
+const drawingGroup=document.getElementById("drawings");
+const objectGroup=document.getElementById("objects");
+
+function section(id){
+["planner","academy","practice","review"].forEach(x=>document.getElementById(x).hidden=x!==id);
 }
-function shape(c,s){
- c.strokeStyle=s.color;c.lineWidth=s.size;c.lineCap='round';
- c.lineJoin='round';c.beginPath();
- if(s.type==='pen'){
- s.points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
- c.stroke();return;
- }
- if(s.type==='line'||s.type==='arrow'){
- c.moveTo(s.x1,s.y1);c.lineTo(s.x2,s.y2);c.stroke();
- if(s.type==='arrow'){
- let a=Math.atan2(s.y2-s.y1,s.x2-s.x1),l=15;
- c.beginPath();c.moveTo(s.x2,s.y2);
- c.lineTo(s.x2-l*Math.cos(a-.5),s.y2-l*Math.sin(a-.5));
- c.moveTo(s.x2,s.y2);
- c.lineTo(s.x2-l*Math.cos(a+.5),s.y2-l*Math.sin(a+.5));
- c.stroke();
- }return;
- }
- if(s.type==='rect')c.rect(s.x1,s.y1,s.x2-s.x1,s.y2-s.y1);
- if(s.type==='circle'){
- c.ellipse((s.x1+s.x2)/2,(s.y1+s.y2)/2,Math.abs(s.x2-s.x1)/2,Math.abs(s.y2-s.y1)/2,0,0,Math.PI*2);
- }
- c.stroke();
+function changeMap(){
+currentMap=document.getElementById("mapSelect").value;
+document.getElementById("map").src=maps[currentMap];
+loadStage();
+resetView();
 }
-function redraw(){
- let w=wrap.clientWidth,h=wrap.clientHeight;
- ctx.clearRect(0,0,w,h);
- ctx.fillStyle='#26352c';ctx.fillRect(0,0,w,h);
- if(mapImage)ctx.drawImage(mapImage,0,0,w,h);
- else{
- ctx.strokeStyle='#506052';
- for(let x=0;x<w;x+=35){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
- for(let y=0;y<h;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 17px Arial';
- ctx.fillText(document.getElementById('mapSelect').value+' — UPLOAD MAP IMAGE',w/2,h/2);
- }
- strokes.forEach(s=>shape(ctx,s));
- if(current)shape(ctx,current);
+function changeStage(){
+stage=document.getElementById("stageSelect").selectedIndex;
+loadStage();
 }
-function pos(e){
- let r=canvas.getBoundingClientRect();
- return{x:e.clientX-r.left,y:e.clientY-r.top};
+function stageKey(){return "nsg_"+currentMap+"_"+stage}
+function loadStage(){
+let d=JSON.parse(localStorage.getItem(stageKey())||'{"drawings":[],"objects":[],"notes":""}');
+drawings=d.drawings||[];objects=d.objects||[];
+document.getElementById("notes").value=d.notes||"";
+history=[];render();
 }
-canvas.addEventListener('pointerdown',e=>{
- if(tool==='select')return;
- canvas.setPointerCapture(e.pointerId);
- drawing=true;start=pos(e);
- current={type:tool,x1:start.x,y1:start.y,x2:start.x,y2:start.y,color:document.getElementById('drawColor').value,size:+document.getElementById('lineSize').value,points:[start]};
+function saveData(){
+localStorage.setItem(stageKey(),JSON.stringify({
+drawings,objects,notes:document.getElementById("notes").value
+}));
+}
+function render(){
+drawingGroup.innerHTML="";
+drawings.forEach((d,i)=>{
+let el;
+if(d.type==="path"){
+el=document.createElementNS("http://www.w3.org/2000/svg","path");
+el.setAttribute("d",d.d);el.setAttribute("fill","none");
+el.setAttribute("stroke",d.color);el.setAttribute("stroke-width","5");
+el.setAttribute("stroke-linecap","round");
+}else if(d.type==="arrow"){
+el=document.createElementNS("http://www.w3.org/2000/svg","line");
+el.setAttribute("x1",d.x1);el.setAttribute("y1",d.y1);
+el.setAttribute("x2",d.x2);el.setAttribute("y2",d.y2);
+el.setAttribute("stroke",d.color);el.setAttribute("stroke-width","6");
+el.setAttribute("marker-end","url(#arrowhead)");
+}else{
+el=document.createElementNS("http://www.w3.org/2000/svg",d.type);
+if(d.type==="circle"){el.setAttribute("cx",d.x);el.setAttribute("cy",d.y);el.setAttribute("r",d.r)}
+else{el.setAttribute("x",d.x);el.setAttribute("y",d.y);el.setAttribute("width",d.w);el.setAttribute("height",d.h)}
+el.setAttribute("fill","none");el.setAttribute("stroke",d.color);el.setAttribute("stroke-width","5");
+}
+drawingGroup.appendChild(el);
 });
-canvas.addEventListener('pointermove',e=>{
- if(!drawing||!current)return;
- let p=pos(e);current.x2=p.x;current.y2=p.y;
- if(tool==='pen')current.points.push(p);
- redraw();
+objectGroup.innerHTML="";
+objects.forEach((o,i)=>{
+let t=document.createElementNS("http://www.w3.org/2000/svg","text");
+t.setAttribute("x",o.x);t.setAttribute("y",o.y);
+t.setAttribute("text-anchor","middle");t.setAttribute("dominant-baseline","middle");
+t.setAttribute("data-layer",o.layer);t.textContent=o.icon;
+t.style.fontSize="32px";objectGroup.appendChild(t);
 });
-canvas.addEventListener('pointerup',()=>{
- if(!drawing)return;
- drawing=false;if(current)strokes.push(current);
- current=null;redraw();
+applyLayers();renderSaved();
+}
+function layerFor(icon){
+if(["🚗"].includes(icon))return "vehicle";
+if(icon==="🏪")return "vending";
+if(icon==="🚀")return "launch";
+if(icon==="📦")return "airdrop";
+if(icon==="🛸")return "uav";
+if(icon==="〰️")return "zipline";
+if(icon==="🛡️")return "cover";
+if(icon==="📍")return "custom";
+return "player";
+}
+function applyLayers(){
+document.querySelectorAll("[data-layer]").forEach(c=>{
+if(c.tagName==="INPUT"){
+document.querySelectorAll('#objects text[data-layer="'+c.dataset.layer+'"]').forEach(x=>x.style.display=c.checked?"":"none");
+}
 });
-function setTool(t,b){
- tool=t;document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));b.classList.add('active');
 }
-function undo(){strokes.pop();redraw()}
-function clearDrawing(){
- if(confirm('Saari drawings clear karein?')){strokes=[];redraw()}
+document.querySelectorAll('#layers input').forEach(x=>x.addEventListener("change",applyLayers));
+function setTool(t){
+tool=t;
+document.querySelectorAll(".controls button").forEach(b=>b.classList.remove("active"));
+document.getElementById(t)?.classList.add("active");
 }
-function addToken(type){
- tokenData.push({id:Date.now()+Math.random(),type,x:50+Math.random()*30,y:45+Math.random()*20});
- renderTokens();
+function point(e){
+let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+let q=p.matrixTransform(svg.getScreenCTM().inverse());
+return {x:q.x,y:q.y};
 }
-function renderTokens(){
- tokensEl.innerHTML='';
- tokenData.forEach(t=>{
- let el=document.createElement('div');
- el.className='token '+(t.type==='EN'?'enemy':t.type==='IGL'?'igl':t.type==='SUP'?'support':t.type==='SNP'?'sniper':'rusher');
- el.textContent=t.type;el.style.left=t.x+'%';el.style.top=t.y+'%';
- el.onpointerdown=e=>{
- e.stopPropagation();el.setPointerCapture(e.pointerId);
- el.onpointermove=ev=>{
- let r=wrap.getBoundingClientRect();
- t.x=Math.max(2,Math.min(98,(ev.clientX-r.left)/r.width*100));
- t.y=Math.max(2,Math.min(98,(ev.clientY-r.top)/r.height*100));
- el.style.left=t.x+'%';el.style.top=t.y+'%';
- };
- el.onpointerup=()=>{el.onpointermove=null;el.onpointerup=null};
- };
- el.ondblclick=()=>{tokenData=tokenData.filter(x=>x.id!==t.id);renderTokens()};
- tokensEl.appendChild(el);
- });
+function snapshot(){history.push(JSON.stringify({drawings,objects}));if(history.length>30)history.shift()}
+function pointerDown(e){
+e.preventDefault();
+if(tool==="pan")return;
+svg.setPointerCapture(e.pointerId);
+let p=point(e);start=p;lastPoint=p;drawing=true;snapshot();
+if(tool==="object"){
+let icon=document.getElementById("objectSelect").value;
+objects.push({x:p.x,y:p.y,icon,layer:layerFor(icon)});
+drawing=false;render();saveData();
+}else if(tool==="draw"){
+drawings.push({type:"path",d:`M ${p.x} ${p.y}`,color:document.getElementById("color").value});
+}else if(tool==="erase"){
+let idx=objects.findIndex(o=>Math.hypot(o.x-p.x,o.y-p.y)<35);
+if(idx>=0)objects.splice(idx,1);
+else if(drawings.length)drawings.pop();
+drawing=false;render();saveData();
 }
-function addStage(){
- let s=document.getElementById('stageSelect').value;
- let n=document.getElementById('stageNote').value.trim();
- stages.push({s,n});document.getElementById('stageNote').value='';renderStages();
 }
-function esc(s){
- return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pointerMove(e){
+if(!drawing||!start)return;
+let p=point(e),color=document.getElementById("color").value;
+if(tool==="draw"){
+let d=drawings[drawings.length-1];d.d+=` L ${p.x} ${p.y}`;
+}else{
+let d=drawings.filter(x=>x.preview).pop();
+drawings=drawings.filter(x=>!x.preview);
+let w=p.x-start.x,h=p.y-start.y;
+if(tool==="arrow")drawings.push({type:"arrow",x1:start.x,y1:start.y,x2:p.x,y2:p.y,color,preview:true});
+if(tool==="circle")drawings.push({type:"circle",x:start.x,y:start.y,r:Math.hypot(w,h),color,preview:true});
+if(tool==="rect")drawings.push({type:"rect",x:start.x,y:start.y,w,h,color,preview:true});
 }
-function renderStages(){
- document.getElementById('stageList').innerHTML=stages.map((s,i)=>'<div class="card">'+(i+1)+'. '+esc(s.s)+'<p>'+esc(s.n)+'</p></div>').join('');
+render();
+}
+function pointerUp(){
+if(!drawing)return;
+drawing=false;start=null;
+drawings=drawings.map(({preview,...d})=>d);
+render();saveData();
+}
+svg.addEventListener("pointerdown",pointerDown);
+svg.addEventListener("pointermove",pointerMove);
+svg.addEventListener("pointerup",pointerUp);
+svg.addEventListener("pointercancel",pointerUp);
+
+let pointers=new Map(),pinchDistance=0;
+viewport.addEventListener("pointerdown",e=>{
+if(tool!=="pan")return;
+viewport.setPointerCapture(e.pointerId);
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pointers.size===2){
+let a=[...pointers.values()];
+pinchDistance=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+}
+});
+viewport.addEventListener("pointermove",e=>{
+if(tool!=="pan"||!pointers.has(e.pointerId))return;
+let old=pointers.get(e.pointerId);
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pointers.size===1){tx+=e.clientX-old.x;ty+=e.clientY-old.y;applyTransform()}
+if(pointers.size===2){
+let a=[...pointers.values()];
+let d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+if(pinchDistance){zoom=Math.max(1,Math.min(12,zoom*d/pinchDistance))}
+pinchDistance=d;applyTransform();
+}
+});
+["pointerup","pointercancel"].forEach(ev=>viewport.addEventListener(ev,e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchDistance=0}));
+viewport.addEventListener("wheel",e=>{
+e.preventDefault();zoom=Math.max(1,Math.min(12,zoom*(e.deltaY<0?1.15:.87)));applyTransform();
+},{passive:false});
+function applyTransform(){
+stageEl.style.transform=`translate(${tx}px,${ty}px) scale(${zoom})`;
+document.getElementById("zoomLabel").textContent=Math.round(zoom*100)+"%";
+}
+function zoomBy(v){zoom=Math.max(1,Math.min(12,zoom*v));applyTransform()}
+function resetView(){zoom=1;tx=0;ty=0;applyTransform()}
+function fullScreen(){if(viewport.requestFullscreen)viewport.requestFullscreen()}
+function undo(){
+let old=history.pop();if(!old)return;
+let d=JSON.parse(old);drawings=d.drawings;objects=d.objects;render();saveData();
+}
+function clearStage(){
+if(!confirm("Clear this stage's drawings and markers?"))return;
+snapshot();drawings=[];objects=[];render();saveData();
 }
 function savePlan(){
- let p={name:document.getElementById('planName').value||'Untitled Strategy',map:document.getElementById('mapSelect').value,strokes,tokens:tokenData,stages,image:mapImage?mapImage.src:null,date:new Date().toLocaleString()};
- let a=JSON.parse(localStorage.getItem('nsgPlans')||'[]');
- a.push(p);
- try{localStorage.setItem('nsgPlans',JSON.stringify(a));renderSaved();alert('Strategy saved on this browser!')}
- catch(e){alert('Storage full. Smaller map image upload karo.')}
+saveData();alert("Strategy saved on this browser.");
 }
 function renderSaved(){
- let a=JSON.parse(localStorage.getItem('nsgPlans')||'[]');
- document.getElementById('savedPlans').innerHTML=a.map((p,i)=>'<div class="card"><b>'+esc(p.name)+'</b><p>'+esc(p.map)+' • '+esc(p.date)+'</p><button class="action" onclick="loadPlan('+i+')">Open</button> <button class="action" onclick="deletePlan('+i+')">Delete</button></div>').join('')||'<p>No saved strategies yet.</p>';
+let el=document.getElementById("savedPlans");
+el.innerHTML="";
+for(let i=0;i<6;i++){
+let key="nsg_"+currentMap+"_"+i;
+let d=JSON.parse(localStorage.getItem(key)||"null");
+if(d&&(d.drawings.length||d.objects.length||d.notes)){
+let div=document.createElement("div");div.className="card";
+div.textContent=currentMap+" • Stage "+(i+1)+" • "+d.objects.length+" markers • "+d.drawings.length+" drawings";
+el.appendChild(div);
 }
-function loadPlan(i){
- let p=JSON.parse(localStorage.getItem('nsgPlans')||'[]')[i];if(!p)return;
- document.getElementById('planName').value=p.name;
- document.getElementById('mapSelect').value=p.map;
- strokes=p.strokes||[];tokenData=p.tokens||[];stages=p.stages||[];
- mapImage=null;
- if(p.image){let im=new Image();im.onload=()=>{mapImage=im;redraw()};im.src=p.image}
- renderTokens();renderStages();redraw();go('planner');
 }
-function deletePlan(i){
- let a=JSON.parse(localStorage.getItem('nsgPlans')||'[]');a.splice(i,1);
- localStorage.setItem('nsgPlans',JSON.stringify(a));renderSaved();
 }
-function changeMap(){mapImage=null;redraw()}
-document.getElementById('mapUpload').addEventListener('change',e=>{
- let f=e.target.files[0];if(!f)return;
- let reader=new FileReader();
- reader.onload=ev=>{
- let im=new Image();
- im.onload=()=>{mapImage=im;redraw()};
- im.src=ev.target.result;
- };
- reader.readAsDataURL(f);
+function exportPlan(){
+let image=document.getElementById("map");
+if(!image.complete||!image.naturalWidth){alert("Map image is still loading. Try again.");return}
+let c=document.createElement("canvas");c.width=1200;c.height=1200;
+let ctx=c.getContext("2d");ctx.drawImage(image,0,0,1200,1200);
+ctx.fillStyle="#ffffff";ctx.font="22px Arial";
+ctx.fillText("NSG ESPORT • "+currentMap.toUpperCase()+" • "+document.getElementById("stageSelect").value,20,30);
+drawings.forEach(d=>{
+ctx.strokeStyle=d.color;ctx.lineWidth=5;ctx.beginPath();
+if(d.type==="path"){
+let parts=d.d.match(/[ML]\s*[\d.]+\s*[\d.]+/g)||[];
+parts.forEach((v,i)=>{let n=v.match(/[\d.]+/g).map(Number);if(i===0)ctx.moveTo(n[0]*1.2,n[1]*1.2);else ctx.lineTo(n[0]*1.2,n[1]*1.2)});
+}else if(d.type==="arrow"){ctx.moveTo(d.x1*1.2,d.y1*1.2);ctx.lineTo(d.x2*1.2,d.y2*1.2)}
+else if(d.type==="circle"){ctx.arc(d.x*1.2,d.y*1.2,d.r*1.2,0,Math.PI*2)}
+else{ctx.rect(d.x*1.2,d.y*1.2,d.w*1.2,d.h*1.2)}
+ctx.stroke();
 });
-function exportPNG(){
- let w=wrap.clientWidth,h=wrap.clientHeight;
- let out=document.createElement('canvas');
- out.width=w*2;out.height=h*2;
- let c=out.getContext('2d');c.scale(2,2);
- if(mapImage)c.drawImage(mapImage,0,0,w,h);
- else{c.fillStyle='#26352c';c.fillRect(0,0,w,h)}
- strokes.forEach(s=>shape(c,s));
- tokenData.forEach(t=>{
- let x=t.x/100*w,y=t.y/100*h;
- c.fillStyle=t.type==='EN'?'#ff3b59':t.type==='IGL'?'#e6bd62':t.type==='SUP'?'#77df9a':t.type==='SNP'?'#63c9ff':'#ff704d';
- c.beginPath();c.arc(x,y,19,0,Math.PI*2);c.fill();
- c.strokeStyle='white';c.stroke();
- c.fillStyle='#111';c.textAlign='center';c.font='bold 11px Arial';c.fillText(t.type,x,y+4);
- });
- let a=document.createElement('a');a.download='NSG-Strategy.png';a.href=out.toDataURL('image/png');a.click();
+objects.forEach(o=>{ctx.font="32px Arial";ctx.fillText(o.icon,o.x*1.2,o.y*1.2)});
+let a=document.createElement("a");a.download="NSG-"+currentMap+"-strategy.png";a.href=c.toDataURL();a.click();
 }
-function addPractice(){
- let d=document.getElementById('practiceDate').value;
- let f=document.getElementById('practiceFocus').value;
- let t=document.getElementById('practiceTask').value.trim();
- if(!t)return alert('Task likho');
- let a=JSON.parse(localStorage.getItem('nsgPractice')||'[]');
- a.push({d,f,t});localStorage.setItem('nsgPractice',JSON.stringify(a));
- renderPractice();document.getElementById('practiceTask').value='';
+function saveText(id,key){
+localStorage.setItem(key,document.getElementById(id).value);alert("Saved on this browser.");
 }
-function renderPractice(){
- let a=JSON.parse(localStorage.getItem('nsgPractice')||'[]');
- document.getElementById('practiceList').innerHTML=a.map(x=>'<div class="card">'+esc(x.d)+' • '+esc(x.f)+'<p>'+esc(x.t)+'</p></div>').join('');
-}
-function saveReview(){
- let r={date:document.getElementById('matchDate').value,map:document.getElementById('reviewMap').value,place:document.getElementById('placement').value,best:document.getElementById('best').value,mistake:document.getElementById('mistake').value,improve:document.getElementById('improve').value};
- let a=JSON.parse(localStorage.getItem('nsgReviews')||'[]');
- a.push(r);localStorage.setItem('nsgReviews',JSON.stringify(a));renderReviews();alert('Match review saved!');
-}
-function renderReviews(){
- let a=JSON.parse(localStorage.getItem('nsgReviews')||'[]');
- document.getElementById('reviewList').innerHTML=a.map(r=>'<div class="card"><b>'+esc(r.map)+' • '+esc(r.date)+'</b><p>Result: '+esc(r.place)+'</p><p>Best: '+esc(r.best)+'</p><p>Mistake: '+esc(r.mistake)+'</p><p>Next: '+esc(r.improve)+'</p></div>').join('');
-}
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-window.addEventListener('resize',resize);
-resize();renderTokens();renderSaved();renderStages();renderPractice();renderReviews();
+document.getElementById("map").src=maps.bermuda;
+loadStage();
 </script>
 </body>
 </html>
